@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useEffect, useRef } from "react";
+import React from "react";
 import { motion } from "framer-motion";
 import Link from "next/link";
 import { 
@@ -14,6 +14,7 @@ import {
   LucideIcon 
 } from "lucide-react";
 import { HERO_CONTENT, VISION_CARDS, WHY_CHOOSE_US } from "@/constants/home";
+// Imports centralisés pour les animations
 import { containerVariants, itemVariants, heroItemVariants } from "@/styles/animations";
 import { cn } from "@/lib/utils";
 
@@ -22,49 +23,13 @@ const IconMap: Record<string, LucideIcon> = {
 };
 
 export default function Home() {
-  const videoRef = useRef<HTMLVideoElement>(null);
-
-  // Force la lecture de la vidéo au montage du composant (Correctif Mobile)
-  useEffect(() => {
-    if (videoRef.current) {
-      videoRef.current.play().catch((error) => {
-        console.warn("L'autostart a été bloqué par le navigateur (Economie d'énergie ?) :", error);
-      });
-    }
-  }, []);
-
   return (
     <div className="w-full flex flex-col gap-24 pb-24">
       
-      {/* 1. SECTION HERO AVEC VIDÉO SANS FLOU & FORCE PLAY */}
-      <section className="relative w-full h-screen min-h-[700px] flex items-center justify-center overflow-hidden bg-slate-950">
-        
-        {/* CONTENEUR VIDÉO & OVERLAY */}
-        <div className="absolute inset-0 z-0">
-          <video
-            ref={videoRef}
-            autoPlay
-            loop
-            muted
-            playsInline
-            controls={false}
-            disablePictureInPicture
-            preload="auto"
-            className="w-full h-full object-cover brightness-[0.75] contrast-[1.1]"
-          >
-            <source src="/videos/video-home-page.mp4" type="video/mp4" />
-          </video>
+      {/* 1. SECTION HERO */}
+      <section className="relative w-full min-h-[calc(100vh-5rem)] flex items-center justify-center overflow-hidden pt-12">
+        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[600px] bg-persys-blue/10 blur-[120px] rounded-full pointer-events-none" />
 
-          {/* Overlay sombre (Contraste pour le texte sans flouter la vidéo) */}
-          <div className="absolute inset-0 bg-slate-950/40 bg-gradient-to-b from-slate-950/30 via-transparent to-slate-950" />
-          
-          {/* Overlay Texture Grain (Donne une impression de netteté) */}
-          <div className="absolute inset-0 opacity-[0.12] pointer-events-none mix-blend-overlay" 
-               style={{ backgroundImage: 'url("https://grainy-gradients.vercel.app/noise.svg")' }} 
-          />
-        </div>
-
-        {/* CONTENU TEXTUEL */}
         <div className="relative z-10 max-w-7xl mx-auto px-6 lg:px-8 flex flex-col items-center text-center">
           <motion.div
             variants={containerVariants}
@@ -73,25 +38,25 @@ export default function Home() {
             className="flex flex-col items-center max-w-4xl"
           >
             <motion.div variants={itemVariants} className="mb-6">
-              <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-persys-blue/20 border border-persys-blue/30 text-white text-sm font-medium">
-                <ShieldCheck className="w-4 h-4 text-persys-blue" />
+              <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-persys-blue/10 border border-persys-blue/20 text-persys-blue text-sm font-medium">
+                <ShieldCheck className="w-4 h-4" />
                 Expertise IT & Gouvernance
               </span>
             </motion.div>
 
             <motion.h1 
               variants={heroItemVariants}
-              className="text-4xl md:text-6xl lg:text-7xl font-extrabold tracking-tight text-white mb-6 leading-tight drop-shadow-2xl"
+              className="text-4xl md:text-5xl lg:text-6xl font-bold tracking-tight text-white mb-6 leading-tight"
             >
               L'infrastructure Enterprise <br className="hidden md:block" />
-              <span className="text-transparent bg-clip-text bg-gradient-to-r from-persys-blue to-indigo-400">
+              <span className="text-transparent bg-clip-text bg-gradient-to-r from-persys-blue to-indigo-500">
                 enfin accessible à votre TPE/PME.
               </span>
             </motion.h1>
 
             <motion.p 
               variants={itemVariants}
-              className="text-lg md:text-xl text-white mb-10 max-w-3xl leading-relaxed font-medium drop-shadow-lg"
+              className="text-lg md:text-xl text-slate-400 mb-10 max-w-3xl leading-relaxed"
             >
               {HERO_CONTENT.subtitle}
             </motion.p>
@@ -103,8 +68,8 @@ export default function Home() {
               <Link 
                 href={HERO_CONTENT.primaryCTA.href}
                 className={cn(
-                  "w-full sm:w-auto px-8 py-4 rounded-xl font-bold text-lg transition-all duration-300 flex items-center justify-center",
-                  "bg-persys-blue hover:bg-blue-500 text-white shadow-xl shadow-persys-blue/20 hover:-translate-y-1"
+                  "w-full sm:w-auto px-8 py-3.5 rounded-lg font-medium transition-colors duration-300 flex items-center justify-center",
+                  "bg-persys-blue hover:bg-blue-500 text-white shadow-lg shadow-persys-blue/20"
                 )}
               >
                 {HERO_CONTENT.primaryCTA.label}
@@ -113,24 +78,19 @@ export default function Home() {
               <Link 
                 href={HERO_CONTENT.secondaryCTA.href}
                 className={cn(
-                  "w-full sm:w-auto px-8 py-4 rounded-xl font-bold text-lg transition-all duration-300 flex items-center justify-center gap-2 group",
-                  "bg-white/10 hover:bg-white/20 border border-white/20 backdrop-blur-md text-white hover:-translate-y-1"
+                  "w-full sm:w-auto px-8 py-3.5 rounded-lg font-medium transition-colors duration-300 flex items-center justify-center gap-2 group",
+                  "bg-slate-800/50 hover:bg-slate-700/80 border border-slate-700 backdrop-blur-sm text-slate-200"
                 )}
               >
                 {HERO_CONTENT.secondaryCTA.label}
-                <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
+                <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
               </Link>
             </motion.div>
           </motion.div>
         </div>
-
-        {/* INDICATEUR DE SCROLL */}
-        <div className="absolute bottom-10 left-1/2 -translate-x-1/2 z-10 opacity-30 animate-bounce">
-          <div className="w-1 h-12 rounded-full bg-gradient-to-b from-white to-transparent" />
-        </div>
       </section>
 
-      {/* 2. SECTION BENTO GRID */}
+      {/* 2. SECTION BENTO GRID (Piliers) */}
       <section className="max-w-7xl mx-auto px-6 lg:px-8 w-full">
         <motion.div 
           variants={containerVariants}
@@ -158,7 +118,7 @@ export default function Home() {
         </motion.div>
       </section>
 
-      {/* 3. SECTION FEATURES */}
+      {/* 3. SECTION FEATURES (Arguments) */}
       <section className="max-w-7xl mx-auto px-6 lg:px-8 w-full">
         <motion.div 
           variants={containerVariants}
@@ -176,12 +136,10 @@ export default function Home() {
                 className="flex flex-col gap-4"
               >
                 <div className="flex items-center gap-3">
-                  <div className="p-2 rounded-lg bg-slate-800/50">
-                    <IconComponent className="w-5 h-5 text-persys-blue" />
-                  </div>
+                  <IconComponent className="w-5 h-5 text-persys-blue" />
                   <h4 className="font-semibold text-slate-100">{feature.title}</h4>
                 </div>
-                <p className="text-sm text-slate-400 leading-relaxed pl-4 border-l border-persys-blue/20">
+                <p className="text-sm text-slate-400 leading-relaxed pl-8 border-l border-slate-800/50">
                   {feature.description}
                 </p>
               </motion.div>
