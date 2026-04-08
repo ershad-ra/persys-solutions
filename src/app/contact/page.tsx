@@ -31,6 +31,8 @@ const IconMap: Record<string, LucideIcon> = {
 export default function ContactPage() {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSuccess, setIsSuccess] = useState(false);
+  // Nouvel état pour gérer les erreurs de l'API
+  const [apiError, setApiError] = useState<string | null>(null);
 
   const {
     register,
@@ -42,15 +44,40 @@ export default function ContactPage() {
   });
 
   const onSubmit = async (data: ContactFormValues) => {
+    // Honeypot : on ignore silencieusement les bots
     if (data.honeypot) return; 
 
     setIsSubmitting(true);
-    await new Promise((resolve) => setTimeout(resolve, 1500)); 
-    setIsSubmitting(false);
-    setIsSuccess(true);
-    reset();
+    setApiError(null); // On réinitialise l'erreur à chaque nouvelle tentative
 
-    setTimeout(() => setIsSuccess(false), 5000);
+    try {
+      const response = await fetch("/api/contact", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify(data),
+      });
+
+      if (!response.ok) {
+        // NOUVEAU : On lit l'erreur exacte renvoyée par notre API
+        const errorData = await response.json();
+        console.error("Détails de l'erreur API:", errorData);
+        throw new Error(errorData.error || "Erreur lors de l'envoi");
+      }
+
+      // Succès
+      setIsSuccess(true);
+      reset();
+      
+      // Remise à zéro du message de succès après 5 secondes
+      setTimeout(() => setIsSuccess(false), 5000);
+    } catch (error) {
+      console.error("Erreur de soumission:", error);
+      setApiError("Une erreur est survenue lors de l'envoi. Veuillez réessayer ou nous contacter directement.");
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   const getInputClasses = (hasError: boolean) => cn(
@@ -71,7 +98,7 @@ export default function ContactPage() {
             initial={{ opacity: 0, x: -30 }}
             animate={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.6 }}
-            inherit={false} // Empêche la double animation
+            inherit={false}
             className="lg:col-span-5 flex flex-col gap-10"
           >
             <div>
@@ -135,7 +162,7 @@ export default function ContactPage() {
             initial={{ opacity: 0, x: 30 }}
             animate={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.6, delay: 0.2 }}
-            inherit={false} // Empêche la double animation
+            inherit={false}
             className="lg:col-span-7"
           >
             <div className="glass-card rounded-3xl p-8 md:p-12 border border-white/10 relative overflow-hidden">
@@ -159,6 +186,14 @@ export default function ContactPage() {
               ) : (
                 <form onSubmit={handleSubmit(onSubmit)} className="flex flex-col gap-6 relative z-10">
                   <input type="text" {...register("honeypot")} className="hidden" aria-hidden="true" tabIndex={-1} />
+
+                  {/* Message d'erreur de l'API (s'affiche uniquement en cas de problème réseau ou Brevo) */}
+                  {apiError && (
+                    <div className="p-4 bg-red-500/10 border border-red-500/20 rounded-xl text-red-400 text-sm flex items-center gap-2">
+                      <AlertCircle className="w-5 h-5 shrink-0" />
+                      {apiError}
+                    </div>
+                  )}
 
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                     <div className="flex flex-col gap-2">
@@ -230,7 +265,7 @@ export default function ContactPage() {
                       isSuccess 
                         ? "bg-emerald-500 text-white shadow-emerald-500/25" 
                         : "bg-persys-blue hover:bg-blue-500 text-white shadow-persys-blue/25 hover:-translate-y-1",
-                      "disabled:cursor-not-allowed disabled:hover:translate-y-0"
+                      "disabled:cursor-not-allowed disabled:hover:translate-y-0 disabled:opacity-70"
                     )}
                   >
                     {isSubmitting ? (

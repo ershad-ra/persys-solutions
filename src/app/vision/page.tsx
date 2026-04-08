@@ -41,11 +41,19 @@ export default function VisionPage() {
             variants={heroItemVariants}
             className="text-4xl md:text-5xl lg:text-6xl font-extrabold tracking-tight text-white mb-6 leading-tight"
           >
-            {VISION_HERO.title.split(',').map((part, i, arr) => (
-              <span key={i}>
-                {part}{i < arr.length - 1 ? ',' : ''}
+            {VISION_HERO.title.split(',').map((part, i) => (
+              <span key={i} className="block md:inline">
+                {i === 0 ? (
+                  // Première partie : texte blanc normal
+                  <>{part}, </>
+                ) : (
+                  // Deuxième partie : texte en dégradé
+                  <span className="text-transparent bg-clip-text bg-gradient-to-r from-indigo-400 to-blue-500">
+                    {part}
+                  </span>
+                )}
+                {/* Ajoute un saut de ligne uniquement après la première partie sur desktop */}
                 {i === 0 && <br className="hidden md:block" />}
-                {i === 1 && <span className="text-transparent bg-clip-text bg-gradient-to-r from-indigo-400 to-blue-500">{" "}{part}</span>}
               </span>
             ))}
           </motion.h1>
