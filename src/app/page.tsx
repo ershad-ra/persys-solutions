@@ -1,6 +1,6 @@
 "use client";
 
-import React from "react";
+import React, { useEffect, useRef } from "react";
 import { motion } from "framer-motion";
 import Link from "next/link";
 import { 
@@ -22,36 +22,45 @@ const IconMap: Record<string, LucideIcon> = {
 };
 
 export default function Home() {
+  const videoRef = useRef<HTMLVideoElement>(null);
+
+  // Force la lecture de la vidéo au montage du composant (Correctif Mobile)
+  useEffect(() => {
+    if (videoRef.current) {
+      videoRef.current.play().catch((error) => {
+        console.warn("L'autostart a été bloqué par le navigateur (Economie d'énergie ?) :", error);
+      });
+    }
+  }, []);
+
   return (
     <div className="w-full flex flex-col gap-24 pb-24">
       
-      {/* 1. SECTION HERO AVEC VIDÉO OPTIMISÉE */}
-      <section className="relative w-full h-screen min-h-[700px] flex items-center justify-center overflow-hidden">
+      {/* 1. SECTION HERO AVEC VIDÉO SANS FLOU & FORCE PLAY */}
+      <section className="relative w-full h-screen min-h-[700px] flex items-center justify-center overflow-hidden bg-slate-950">
         
-        {/* CONTENEUR VIDÉO & OVERLAY SANS FLOU */}
-        <div className="absolute inset-0 z-0 bg-slate-950">
+        {/* CONTENEUR VIDÉO & OVERLAY */}
+        <div className="absolute inset-0 z-0">
           <video
+            ref={videoRef}
             autoPlay
             loop
             muted
             playsInline
-            className="w-full h-full object-cover brightness-[0.8] contrast-[1.1]"
-            style={{ filter: 'sharpness(1.2)' }}
+            controls={false}
+            disablePictureInPicture
+            preload="auto"
+            className="w-full h-full object-cover brightness-[0.75] contrast-[1.1]"
           >
             <source src="/videos/video-home-page.mp4" type="video/mp4" />
           </video>
 
-          {/* Overlay sombre pur (Pas de backdrop-blur pour éviter le flou) */}
-          <div className="absolute inset-0 bg-slate-950/50 bg-gradient-to-b from-slate-950/20 via-transparent to-slate-950" />
+          {/* Overlay sombre (Contraste pour le texte sans flouter la vidéo) */}
+          <div className="absolute inset-0 bg-slate-950/40 bg-gradient-to-b from-slate-950/30 via-transparent to-slate-950" />
           
-          {/* Overlay Texture Grain (Donne une impression de netteté et de "Tech") */}
-          <div className="absolute inset-0 opacity-[0.15] pointer-events-none mix-blend-overlay" 
+          {/* Overlay Texture Grain (Donne une impression de netteté) */}
+          <div className="absolute inset-0 opacity-[0.12] pointer-events-none mix-blend-overlay" 
                style={{ backgroundImage: 'url("https://grainy-gradients.vercel.app/noise.svg")' }} 
-          />
-
-          {/* Scanlines très subtiles */}
-          <div className="absolute inset-0 opacity-[0.03] pointer-events-none" 
-               style={{ backgroundImage: 'linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.25) 50%)', backgroundSize: '100% 4px' }} 
           />
         </div>
 
@@ -72,7 +81,7 @@ export default function Home() {
 
             <motion.h1 
               variants={heroItemVariants}
-              className="text-4xl md:text-6xl lg:text-7xl font-extrabold tracking-tight text-white mb-6 leading-tight"
+              className="text-4xl md:text-6xl lg:text-7xl font-extrabold tracking-tight text-white mb-6 leading-tight drop-shadow-2xl"
             >
               L'infrastructure Enterprise <br className="hidden md:block" />
               <span className="text-transparent bg-clip-text bg-gradient-to-r from-persys-blue to-indigo-400">
@@ -82,7 +91,7 @@ export default function Home() {
 
             <motion.p 
               variants={itemVariants}
-              className="text-lg md:text-xl text-slate-100 mb-10 max-w-3xl leading-relaxed font-medium drop-shadow-md"
+              className="text-lg md:text-xl text-white mb-10 max-w-3xl leading-relaxed font-medium drop-shadow-lg"
             >
               {HERO_CONTENT.subtitle}
             </motion.p>
