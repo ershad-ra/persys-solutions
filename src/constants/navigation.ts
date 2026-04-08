@@ -16,7 +16,7 @@ export const NAV_LINKS: NavLink[] = [
   { label: "Persys'Tech", href: "/tech" },
   { label: "Persys'Vision", href: "/vision" },
   { label: "Persys'Tance", href: "/tance" },
-  { label: "Portfolio", href: "https://p.persys.fr", external: true },
+  { label: "L'Expert", href: "/expert" }, // Le lien vers la page Expert remplace le lien externe du Portfolio
   { label: "Nos clients", href: "/clients" },
   { label: "Contact", href: "/contact" },
 ];
@@ -36,7 +36,7 @@ export const CLIENT_SPACE_OPTIONS: ClientSpaceOption[] = [
   }
 ];
 
-// NOUVEAU : Liens légaux du Footer
+// Liens légaux du Footer
 export const FOOTER_LEGAL_LINKS: NavLink[] = [
   { label: "Mentions Légales", href: "/mentions-legales" },
   { label: "Politique de Confidentialité", href: "/confidentialite" },

@@ -10,6 +10,7 @@ import { CLIENTS_HERO, CLIENT_TYPES, TESTIMONIALS } from "@/constants/clients";
 import { containerVariants, itemVariants, scaleInVariants } from "@/styles/animations";
 import { cn } from "@/lib/utils";
 
+
 const IconMap: Record<string, LucideIcon> = {
   HeartPulse, Factory, Briefcase
 };

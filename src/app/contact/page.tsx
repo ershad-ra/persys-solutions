@@ -10,8 +10,7 @@ import {
   Send, CheckCircle2, AlertCircle, Loader2, Info, LucideIcon
 } from "lucide-react";
 import { CONTACT_HERO, CONTACT_BLOCKS, CONTACT_INFO, FAQ_SHORT } from "@/constants/contact";
-// Imports centralisés
-import { itemVariants, scaleInVariants } from "@/styles/animations";
+import { scaleInVariants } from "@/styles/animations";
 import { cn } from "@/lib/utils";
 
 const contactSchema = z.object({
@@ -54,7 +53,6 @@ export default function ContactPage() {
     setTimeout(() => setIsSuccess(false), 5000);
   };
 
-  // Petite fonction utilitaire locale pour alléger le JSX des inputs
   const getInputClasses = (hasError: boolean) => cn(
     "w-full px-4 py-3 rounded-xl bg-slate-900/50 border text-white outline-none transition-all duration-300 focus:ring-4",
     hasError 
@@ -73,6 +71,7 @@ export default function ContactPage() {
             initial={{ opacity: 0, x: -30 }}
             animate={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.6 }}
+            inherit={false} // Empêche la double animation
             className="lg:col-span-5 flex flex-col gap-10"
           >
             <div>
@@ -136,6 +135,7 @@ export default function ContactPage() {
             initial={{ opacity: 0, x: 30 }}
             animate={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.6, delay: 0.2 }}
+            inherit={false} // Empêche la double animation
             className="lg:col-span-7"
           >
             <div className="glass-card rounded-3xl p-8 md:p-12 border border-white/10 relative overflow-hidden">
@@ -224,17 +224,24 @@ export default function ContactPage() {
 
                   <button 
                     type="submit" 
-                    disabled={isSubmitting}
+                    disabled={isSubmitting || isSuccess}
                     className={cn(
                       "w-full flex items-center justify-center gap-2 px-8 py-4 rounded-xl font-bold text-lg transition-all duration-300 shadow-lg",
-                      "bg-persys-blue hover:bg-blue-500 text-white shadow-persys-blue/25 hover:-translate-y-1",
-                      "disabled:bg-persys-blue/50 disabled:cursor-not-allowed disabled:hover:translate-y-0"
+                      isSuccess 
+                        ? "bg-emerald-500 text-white shadow-emerald-500/25" 
+                        : "bg-persys-blue hover:bg-blue-500 text-white shadow-persys-blue/25 hover:-translate-y-1",
+                      "disabled:cursor-not-allowed disabled:hover:translate-y-0"
                     )}
                   >
                     {isSubmitting ? (
                       <>
                         <Loader2 className="w-5 h-5 animate-spin" />
                         Transmission en cours...
+                      </>
+                    ) : isSuccess ? (
+                      <>
+                        <CheckCircle2 className="w-5 h-5" />
+                        Message envoyé !
                       </>
                     ) : (
                       <>

@@ -1,5 +1,4 @@
 import Link from "next/link";
-// Import de la nouvelle constante FOOTER_LEGAL_LINKS
 import { NAV_LINKS, FOOTER_LEGAL_LINKS } from "@/constants/navigation";
 
 // Composant SVG reprenant exactement l'esthétique "Line" de Lucide-React
@@ -59,7 +58,9 @@ export default function Footer() {
               <li><Link href="/tech" className="text-sm text-slate-400 hover:text-persys-blue transition-colors">L'expertise (Persys'Tech)</Link></li>
               <li><Link href="/vision" className="text-sm text-slate-400 hover:text-persys-blue transition-colors">La méthode (Persys'Vision)</Link></li>
               <li><Link href="/tance" className="text-sm text-slate-400 hover:text-persys-blue transition-colors">L'accompagnement (Persys'Tance)</Link></li>
-              <li><Link href="#" className="text-sm text-slate-400 hover:text-persys-blue transition-colors">Votre Espace Client</Link></li>
+              {/* NOUVEAU LIEN AJOUTÉ ICI */}
+              <li><Link href="/expert" className="text-sm text-slate-400 hover:text-persys-blue transition-colors">L'Architecte (L'Expert)</Link></li>
+              <li><Link href="#" className="text-sm text-slate-400 hover:text-persys-blue transition-colors mt-2">Votre Espace Client</Link></li>
             </ul>
           </div>
 
@@ -68,11 +69,10 @@ export default function Footer() {
             <h3 className="text-slate-100 font-semibold mb-6">Contact & Légal</h3>
             <ul className="flex flex-col gap-3 text-sm text-slate-400">
               <li className="flex flex-col gap-1 mb-2">
-                <span>Basé en Île-de-France</span>
+                <span>Basé en Occitanie</span>
                 <span className="text-persys-blue font-medium">Interventions sur site et à distance.</span>
               </li>
               
-              {/* Boucle dynamique sur les liens légaux (design discret) */}
               {FOOTER_LEGAL_LINKS.map((link) => (
                 <li key={link.label}>
                   <Link 

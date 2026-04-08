@@ -12,7 +12,7 @@ export const CONTACT_BLOCKS = [
   {
     title: "Intervention de proximité",
     description: "Nous intervenons sur site pour les TPE/PME de la région Île-de-France et à distance au niveau national.",
-    icon: "MapPin"
+    icon: "MapPin",
   }
 ];
 

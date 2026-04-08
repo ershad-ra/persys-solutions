@@ -2,7 +2,7 @@
 
 import { motion, AnimatePresence } from "framer-motion";
 import { usePathname } from "next/navigation";
-import { fadeInVariants } from "@/styles/animations";
+import { pageTransitionVariants } from "@/styles/animations"; // <-- Nouvel import
 
 export default function PageWrapper({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
@@ -11,10 +11,10 @@ export default function PageWrapper({ children }: { children: React.ReactNode })
     <AnimatePresence mode="wait">
       <motion.div
         key={pathname}
-        variants={fadeInVariants}
-        initial="hidden"
-        animate="visible"
-        exit="exit" /* <--- La correction est ici : on appelle l'état "exit" fraîchement créé */
+        variants={pageTransitionVariants}
+        initial="pageInitial" // <-- État isolé
+        animate="pageAnimate" // <-- État isolé
+        exit="pageExit"       // <-- État isolé
         className="flex-grow flex flex-col w-full"
       >
         {children}

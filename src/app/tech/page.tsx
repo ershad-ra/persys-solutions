@@ -4,7 +4,8 @@ import { motion } from "framer-motion";
 import Link from "next/link";
 import { Server, Network, Shield, Cloud, Monitor, ArrowRight, LucideIcon } from "lucide-react";
 import { TECH_HERO, SOLUTIONS_LIST, METHODOLOGY } from "@/constants/tech";
-// Imports centralisés
+import ServiceCard from "@/components/ui/ServiceCard";
+import Timeline from "@/components/ui/Timeline";
 import { itemVariants, heroItemVariants, scaleInVariants } from "@/styles/animations";
 import { cn } from "@/lib/utils";
 
@@ -58,96 +59,44 @@ export default function TechPage() {
         </div>
       </div>
 
-      {/* 3. SECTIONS D'EXPERTISE */}
-      <div className="max-w-7xl mx-auto px-6 lg:px-8 w-full flex flex-col gap-32">
+      {/* 3. SECTIONS D'EXPERTISE (Utilisation du composant) */}
+      <motion.div 
+        initial="hidden"
+        whileInView="visible"
+        viewport={{ once: true, margin: "-100px" }}
+        inherit={false}
+        className="max-w-7xl mx-auto px-6 lg:px-8 w-full flex flex-col gap-32"
+      >
         {SOLUTIONS_LIST.map((solution, idx) => {
           const IconComponent = IconMap[solution.icon] || Server;
           const isEven = idx % 2 === 0;
 
           return (
-            <section key={solution.id} id={solution.id} className="scroll-mt-36">
-              <motion.div 
-                variants={itemVariants}
-                initial="hidden"
-                whileInView="visible"
-                viewport={{ once: true, margin: "-100px" }}
-                // Utilisation de cn() pour l'alternance gauche/droite
-                className={cn(
-                  "flex flex-col gap-12 lg:gap-24 items-center",
-                  isEven ? "lg:flex-row" : "lg:flex-row-reverse"
-                )}
-              >
-                {/* Bloc Icône & Titre */}
-                <div className="w-full lg:w-1/3 flex flex-col items-start">
-                  <div className="w-16 h-16 rounded-2xl bg-persys-blue/10 border border-persys-blue/20 flex items-center justify-center mb-6">
-                    <IconComponent className="w-8 h-8 text-persys-blue" />
-                  </div>
-                  <h2 className="text-3xl font-bold text-white mb-2">{solution.title}</h2>
-                  <h3 className="text-xl font-medium text-persys-blue mb-4">{solution.subtitle}</h3>
-                  <p className="text-slate-400 leading-relaxed mb-8">{solution.description}</p>
-                  
-                  <Link 
-                    href={solution.href}
-                    className="group inline-flex items-center gap-2 text-sm font-medium text-white hover:text-persys-blue transition-colors"
-                  >
-                    En savoir plus
-                    <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
-                  </Link>
-                </div>
-
-                {/* Bloc Badges / Glass-card */}
-                <div className="w-full lg:w-2/3">
-                  <div className="glass-card rounded-3xl p-8 lg:p-12 border border-white/5 relative overflow-hidden group">
-                    <div className="absolute top-0 right-0 w-64 h-64 bg-persys-blue/5 rounded-full blur-[80px] -translate-y-1/2 translate-x-1/2" />
-                    
-                    <h4 className="text-sm font-bold uppercase tracking-wider text-slate-500 mb-6">Technologies & Standards</h4>
-                    <div className="flex flex-wrap gap-3">
-                      {solution.tags.map((tag) => (
-                        <span 
-                          key={tag}
-                          className={cn(
-                            "px-4 py-2 rounded-full text-sm font-medium cursor-default transition-all duration-300",
-                            "bg-slate-800/50 text-slate-300 border border-slate-700/50",
-                            "hover:-translate-y-1 hover:scale-105 hover:bg-persys-blue/20 hover:text-white hover:border-persys-blue/50"
-                          )}
-                        >
-                          {tag}
-                        </span>
-                      ))}
-                    </div>
-                  </div>
-                </div>
-              </motion.div>
-            </section>
+            <ServiceCard 
+              key={solution.id}
+              variant="alternating"
+              theme="blue"
+              id={solution.id}
+              title={solution.title}
+              subtitle={solution.subtitle}
+              description={solution.description}
+              icon={IconComponent}
+              tags={solution.tags}
+              href={solution.href}
+              isEven={isEven}
+            />
           );
         })}
-      </div>
+      </motion.div>
 
-      {/* 4. SECTION MÉTHODOLOGIE */}
+      {/* 4. SECTION MÉTHODOLOGIE (Utilisation du composant) */}
       <section className="max-w-4xl mx-auto px-6 lg:px-8 w-full mt-40">
         <div className="text-center mb-16">
           <h2 className="text-3xl font-bold text-white mb-4">Notre Méthodologie</h2>
           <p className="text-slate-400">Une approche rigoureuse pour garantir le succès de vos projets.</p>
         </div>
-
-        <div className="relative border-l border-slate-800 ml-4 md:ml-0 md:pl-0">
-          {METHODOLOGY.map((step, idx) => (
-            <motion.div 
-              key={step.number}
-              // Pour la timeline horizontale venant de la gauche, on garde une animation inline spécifique au lieu du itemVariants vertical
-              initial={{ opacity: 0, x: -20 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.5, delay: idx * 0.1 }}
-              className="mb-12 ml-8 md:ml-12 relative"
-            >
-              <div className="absolute -left-[41px] md:-left-[57px] top-1 w-6 h-6 rounded-full bg-persys-dark border-4 border-persys-blue" />
-              <div className="text-persys-blue font-bold text-sm mb-1">Étape {step.number}</div>
-              <h3 className="text-xl font-bold text-slate-100 mb-2">{step.title}</h3>
-              <p className="text-slate-400 text-sm md:text-base leading-relaxed">{step.description}</p>
-            </motion.div>
-          ))}
-        </div>
+        
+        <Timeline layout="vertical" theme="blue" steps={METHODOLOGY} />
       </section>
 
       {/* 5. CTA MASSIF */}

@@ -11,6 +11,7 @@ import { VISION_HERO, STRATEGIC_PILLARS, METHOD_STEPS, VALUE_PROPOSITION } from 
 import { containerVariants, itemVariants, heroItemVariants, scaleInVariants } from "@/styles/animations";
 import { cn } from "@/lib/utils";
 
+
 const IconMap: Record<string, LucideIcon> = {
   Compass, Shield, LineChart, Target, Search, PenTool, FlaskConical, TrendingUp
 };

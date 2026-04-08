@@ -44,17 +44,17 @@ export const heroItemVariants: Variants = {
  * Fondu d'apparition simple (Fade In), sans mouvement vertical.
  * Utile pour les arrière-plans, les images ou les bordures.
  */
-export const fadeInVariants: Variants = {
-  hidden: { 
+export const pageTransitionVariants: Variants = {
+  pageInitial: { 
     opacity: 0, 
     y: 10 
   },
-  visible: { 
+  pageAnimate: { 
     opacity: 1, 
     y: 0, 
     transition: { duration: 0.4, ease: "easeOut" } 
   },
-  exit: { 
+  pageExit: { 
     opacity: 0, 
     y: -10, 
     transition: { duration: 0.3, ease: "easeIn" } 

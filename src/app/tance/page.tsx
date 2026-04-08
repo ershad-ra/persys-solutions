@@ -4,10 +4,11 @@ import { motion } from "framer-motion";
 import Link from "next/link";
 import { 
   ArrowRight, Activity, ServerCog, Lightbulb, 
-  CheckCircle2, XCircle, ShieldCheck, Clock, LucideIcon 
+  CheckCircle2, XCircle, ShieldCheck, LucideIcon 
 } from "lucide-react";
 import { TANCE_HERO, SUPPORT_SERVICES, TIMELINE_STEPS, SCOPE } from "@/constants/persistence";
-// Imports centralisés
+import ServiceCard from "@/components/ui/ServiceCard";
+import Timeline from "@/components/ui/Timeline";
 import { containerVariants, itemVariants, heroItemVariants, scaleInVariants } from "@/styles/animations";
 import { cn } from "@/lib/utils";
 
@@ -36,6 +37,7 @@ export default function TancePage() {
           variants={containerVariants}
           initial="hidden"
           animate="visible"
+          inherit={false}
           className="relative z-10 max-w-4xl mx-auto flex flex-col items-center"
         >
           <motion.div variants={itemVariants} className="w-20 h-20 rounded-2xl bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center mb-8">
@@ -56,76 +58,41 @@ export default function TancePage() {
         </motion.div>
       </section>
 
-      {/* 3. SECTION SERVICES */}
+      {/* 3. SECTION SERVICES (Utilisation du composant) */}
       <section className="max-w-7xl mx-auto px-6 lg:px-8 w-full mb-32">
         <motion.div 
           variants={containerVariants}
           initial="hidden"
           whileInView="visible"
           viewport={{ once: true, margin: "-50px" }}
+          inherit={false}
           className="grid grid-cols-1 md:grid-cols-3 gap-8"
         >
           {SUPPORT_SERVICES.map((service) => {
             const IconComponent = IconMap[service.icon] || Activity;
             return (
-              <motion.div 
+              <ServiceCard 
                 key={service.id}
-                variants={itemVariants}
-                className={cn(
-                  "glass-card rounded-2xl p-8 border border-white/5 transition-all duration-300 group flex flex-col h-full",
-                  "hover:border-emerald-500/30 hover:-translate-y-2 hover:shadow-xl hover:shadow-emerald-900/20"
-                )}
-              >
-                <div className="w-14 h-14 rounded-xl bg-emerald-500/10 flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
-                  <IconComponent className="w-7 h-7 text-emerald-400" />
-                </div>
-                <h3 className="text-xl font-bold text-white mb-3">{service.title}</h3>
-                <p className="text-slate-400 text-sm leading-relaxed mb-8 flex-grow">{service.description}</p>
-                
-                <ul className="flex flex-col gap-3 mt-auto pt-6 border-t border-white/5">
-                  {service.points.map((point, idx) => (
-                    <li key={idx} className="flex items-start gap-3 text-sm text-slate-300">
-                      <CheckCircle2 className="w-5 h-5 text-emerald-500 shrink-0 mt-0.5" />
-                      <span>{point}</span>
-                    </li>
-                  ))}
-                </ul>
-              </motion.div>
+                variant="grid"
+                theme="emerald"
+                title={service.title}
+                description={service.description}
+                icon={IconComponent}
+                bullets={service.points}
+              />
             );
           })}
         </motion.div>
       </section>
 
-      {/* 4. SECTION TIMELINE (Cycle de Vie Annuel) */}
+      {/* 4. SECTION TIMELINE (Utilisation du composant) */}
       <section className="max-w-5xl mx-auto px-6 lg:px-8 w-full mb-32 bg-slate-900/50 rounded-3xl p-8 md:p-16 border border-white/5">
         <div className="text-center mb-16">
           <h2 className="text-3xl font-bold text-white mb-4">Le Cycle de Vie de votre Service</h2>
           <p className="text-slate-400">Une méthodologie proactive en 4 étapes continues.</p>
         </div>
 
-        <motion.div 
-          variants={containerVariants}
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true }}
-          className="grid grid-cols-1 md:grid-cols-4 gap-8 relative"
-        >
-          <div className="hidden md:block absolute top-6 left-10 right-10 h-0.5 bg-slate-800" />
-          
-          {TIMELINE_STEPS.map((step, idx) => (
-            <motion.div 
-              key={idx}
-              variants={itemVariants}
-              className="relative flex flex-col items-center text-center"
-            >
-              <div className="w-12 h-12 rounded-full bg-persys-dark border-4 border-emerald-500/30 flex items-center justify-center text-emerald-400 font-bold z-10 mb-6">
-                {idx + 1}
-              </div>
-              <h3 className="text-lg font-bold text-slate-100 mb-3">{step.title}</h3>
-              <p className="text-sm text-slate-400 leading-relaxed">{step.description}</p>
-            </motion.div>
-          ))}
-        </motion.div>
+        <Timeline layout="horizontal" theme="emerald" steps={TIMELINE_STEPS} />
       </section>
 
       {/* 5. PÉRIMÈTRE D'INTERVENTION */}
@@ -135,6 +102,7 @@ export default function TancePage() {
           initial="hidden"
           whileInView="visible"
           viewport={{ once: true }}
+          inherit={false}
           className="grid grid-cols-1 md:grid-cols-2 gap-8"
         >
           <motion.div variants={itemVariants} className="glass-card rounded-2xl p-8 border-t-4 border-t-emerald-500">
@@ -176,6 +144,7 @@ export default function TancePage() {
           initial="hidden"
           whileInView="visible"
           viewport={{ once: true }}
+          inherit={false}
           className="p-12 rounded-3xl bg-emerald-900/20 border border-emerald-500/20"
         >
           <h2 className="text-3xl font-bold text-white mb-6">Prêt à fiabiliser votre infrastructure ?</h2>

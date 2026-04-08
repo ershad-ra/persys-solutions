@@ -4,7 +4,6 @@ import "./globals.css";
 
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
-import PageWrapper from "@/components/layout/PageWrapper";
 import ScrollToTop from "@/components/ui/ScrollToTop";
 
 const inter = Inter({
@@ -13,22 +12,58 @@ const inter = Inter({
   variable: "--font-inter",
 });
 
+const siteUrl = "https://www.persys.fr";
+
 export const metadata: Metadata = {
-  title: "Persys Solutions | Expertise IT & Gouvernance",
-  description: "Nous concevons, maintenons et pilotons vos infrastructures IT avec une vision d'expert.",
+  title: {
+    default: "Ershad RAMEZANI | Ingénieur Systèmes, Réseaux & Cloud",
+    template: "%s | Persys Solutions"
+  },
+  description: "Expert en architecture infrastructure, virtualisation, cloud et cybersécurité. Persys Solutions accompagne les TPE/PME vers une informatique robuste et stratégique.",
+  keywords: ["Ershad Ramezani", "Persys Solutions", "Ingénieur Systèmes", "Cloud", "Réseaux", "Cybersécurité", "Audit SI", "DSI temps partagé"],
+  alternates: {
+    canonical: siteUrl,
+  },
+  openGraph: {
+    title: "Ershad RAMEZANI | Ingénieur Systèmes, Réseaux & Cloud",
+    description: "Expertise IT & Gouvernance pour les TPE/PME.",
+    url: siteUrl,
+    siteName: "Persys Solutions",
+    images: [
+      {
+        url: `${siteUrl}/social-preview.jpg`,
+        width: 1200,
+        height: 630,
+        alt: "Persys Solutions Social Preview",
+      },
+    ],
+    locale: "fr_FR",
+    type: "website",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Ershad RAMEZANI | Ingénieur Systèmes, Réseaux & Cloud",
+    description: "Expertise IT & Gouvernance pour les TPE/PME.",
+    images: [`${siteUrl}/social-preview.jpg`],
+  },
+  icons: {
+    icon: "/profile-icon.png",
+    apple: "/profile-icon.png",
+  },
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="fr" className={`${inter.variable} scroll-smooth`}>
+    <html 
+      lang="fr" 
+      className={`${inter.variable} scroll-smooth`}
+      data-scroll-behavior="smooth" 
+    >
       <body className="flex min-h-screen flex-col bg-persys-dark text-slate-200 antialiased selection:bg-persys-blue/30 selection:text-white">
         <Navbar />
         
         <main className="flex-grow flex flex-col pt-20">
-          {/* Activation du Wrapper d'animation de page */}
-          <PageWrapper>
-            {children}
-          </PageWrapper>
+          {children}
         </main>
 
         <Footer />
