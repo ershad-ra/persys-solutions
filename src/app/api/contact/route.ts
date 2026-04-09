@@ -22,7 +22,7 @@ export async function POST(request: Request) {
     const adminMail = {
       sender: { name: "Persys System", email: "noreply@persys.fr" },
       to: [{ email: "contact@persys.fr", name: "Ershad Ramezani" }],
-      // Le replyTo classique (fonctionne sur la plupart des clients mails)
+      // Le replyTo classique
       replyTo: { email: email, name: `${firstName} ${lastName}` },
       subject: `[PROSPECT] Nouveau message : ${firstName} ${lastName}`,
       htmlContent: `
@@ -49,27 +49,27 @@ export async function POST(request: Request) {
     if (!brevoResponse.ok) {
       const err = await brevoResponse.json();
       console.error("Erreur Brevo Admin:", err);
-      // On continue quand même le script pour tenter l'envoi Zoho au client
     }
 
     // =================================================================
-    // PARTIE 2 : ENVOI DE L'ACCUSÉ DE RÉCEPTION AU CLIENT (VIA ZOHO SMTP)
+    // PARTIE 2 : ENVOI DE L'ACCUSÉ DE RÉCEPTION AU CLIENT (VIA OVH SMTP)
     // =================================================================
     
+    // Configuration du transporteur Nodemailer avec OVH
     const transporter = nodemailer.createTransport({
-      host: "smtp.zoho.eu",
+      host: "ssl0.ovh.net", // Le serveur SMTP standard d'OVH
       port: 465,
-      secure: true, 
+      secure: true, // SSL
       auth: {
-        user: process.env.ZOHO_EMAIL,
-        pass: process.env.ZOHO_APP_PASSWORD,
+        user: process.env.OVH_EMAIL,
+        pass: process.env.OVH_PASSWORD,
       },
     });
 
     const clientMailOptions = {
-      from: `"Ershad Ramezani" <${process.env.ZOHO_EMAIL}>`,
+      from: `"Ershad Ramezani" <${process.env.OVH_EMAIL}>`,
       to: email, 
-      subject: `Message bien reçu`,
+      subject: `Persys Solutions - Message bien reçu`,
       
       // 1. VERSION TEXTE PUR
       text: `Bonjour,\n\nMerci pour votre message, je l'ai bien reçu.\n\nJe reviens vers vous rapidement.\n\nCordialement,\n\nErshad Ramezani\nPersys Solutions`,

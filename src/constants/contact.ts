@@ -19,7 +19,7 @@ export const CONTACT_BLOCKS = [
 export const CONTACT_INFO = [
   { label: "Email", value: "contact@persys.fr", icon: "Mail" },
   { label: "Téléphone", value: "+33 (0)1 23 45 67 89", icon: "Phone" },
-  { label: "Support", value: "Lun-Ven : 8h30 - 18h30", icon: "Clock" }
+  { label: "Support", value: "Lun-Ven : 9h00 - 17h30", icon: "Clock" }
 ];
 
 export const FAQ_SHORT = [

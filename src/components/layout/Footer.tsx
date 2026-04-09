@@ -41,7 +41,7 @@ export default function Footer() {
               L'architecture système & réseau au service des entrepreneurs.
             </p>
             <a 
-              href="https://linkedin.com" 
+              href="https://www.linkedin.com/in/ershad-ramezani/" 
               target="_blank" 
               rel="noopener noreferrer"
               className="mt-2 w-10 h-10 rounded-full glass-card flex items-center justify-center text-slate-400 hover:text-persys-blue hover:border-persys-blue/30 transition-all group"
