@@ -3,6 +3,7 @@ export type NavLink = {
   label: string;
   href: string;
   external?: boolean;
+  description?: string; // NOUVELLE PROPRIÉTÉ POUR LE SURVOL
 };
 
 export type ClientSpaceOption = {
@@ -13,12 +14,12 @@ export type ClientSpaceOption = {
 };
 
 export const NAV_LINKS: NavLink[] = [
-  { label: "Persys'Tech", href: "/tech" },
-  { label: "Persys'Vision", href: "/vision" },
-  { label: "Persys'Tance", href: "/tance" },
-  { label: "L'Expert", href: "/expert" }, // Le lien vers la page Expert remplace le lien externe du Portfolio
-  { label: "Nos clients", href: "/clients" },
-  { label: "Contact", href: "/contact" },
+  { label: "Persys'Tech", href: "/tech", description: "Infrastructures et réseaux" },
+  { label: "Persys'Vision", href: "/vision", description: "Stratégie et audit SI" },
+  { label: "Persys'Tance", href: "/tance", description: "Support et maintenance" },
+  { label: "L'Expert", href: "/expert", description: "Découvrez notre expertise" },
+  { label: "Nos clients", href: "/clients", description: "Ils nous font confiance" },
+  { label: "Contact", href: "/contact", description: "Échangez avec nous" },
 ];
 
 export const CLIENT_SPACE_OPTIONS: ClientSpaceOption[] = [
@@ -26,7 +27,6 @@ export const CLIENT_SPACE_OPTIONS: ClientSpaceOption[] = [
     label: "Devis & Facturation",
     description: "Accédez à votre comptabilité et vos contrats.",
     icon: "FileText",
-    // Use encoded characters and remove the trailing #login if possible
     href: "https://erp.persys.fr/login?redirect-to=/invoices",
   },
   {

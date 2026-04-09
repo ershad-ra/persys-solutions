@@ -5,9 +5,8 @@ import Link from "next/link";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { motion } from "framer-motion";
-import { Menu, X } from "lucide-react";
-import { NAV_LINKS, CLIENT_SPACE_OPTIONS } from "@/constants/navigation";
-import ClientDropdown from "@/components/ui/ClientDropdown";
+import { Menu, X } from "lucide-react"; // Retrait de ExternalLink
+import { NAV_LINKS } from "@/constants/navigation";
 import { cn } from "@/lib/utils";
 
 export default function Navbar() {
@@ -33,7 +32,7 @@ export default function Navbar() {
       <div className="max-w-7xl mx-auto px-6 lg:px-8 h-full flex items-center justify-between">
         
         {/* Logo */}
-        <Link href="/" className="flex items-center gap-3 group">
+        <Link href="/" className="flex items-center gap-3">
           <div className="relative w-40 h-15 overflow-hidden">
             <Image 
               src="/logo-persys.png" 
@@ -51,26 +50,18 @@ export default function Navbar() {
           {NAV_LINKS.map((link) => {
             const isActive = pathname === link.href;
             
-            return link.external ? (
-              <a
-                key={link.label}
-                href={link.href}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-sm font-medium text-slate-400 hover:text-white transition-colors duration-300 px-3 py-2"
-              >
-                {link.label}
-              </a>
-            ) : (
+            return (
               <Link
                 key={link.label}
                 href={link.href}
-                className="relative px-4 py-2 text-sm font-medium transition-colors duration-300"
+                // Ajout de la classe 'group' pour déclencher la bulle au survol
+                className="relative px-4 py-2 text-sm font-medium transition-colors duration-300 group"
               >
-                <span className={isActive ? "text-white" : "text-slate-400 hover:text-white"}>
+                <span className={isActive ? "text-white" : "text-slate-400 group-hover:text-white"}>
                   {link.label}
                 </span>
                 
+                {/* Ligne active (si on est sur la page) */}
                 {isActive && (
                   <motion.div
                     layoutId="navbar-active-indicator"
@@ -79,12 +70,30 @@ export default function Navbar() {
                     transition={{ type: "spring", stiffness: 380, damping: 30 }}
                   />
                 )}
+
+                {/* Bulle flottante (Tooltip) */}
+                {link.description && (
+                  <div className="absolute top-full mt-2 left-1/2 -translate-x-1/2 px-3 py-1.5 bg-slate-800/95 backdrop-blur border border-slate-700/50 text-slate-300 text-[11px] uppercase tracking-wider rounded-lg opacity-0 group-hover:opacity-100 transition-all duration-300 pointer-events-none whitespace-nowrap shadow-xl translate-y-1 group-hover:translate-y-0">
+                    {link.description}
+                  </div>
+                )}
               </Link>
             );
           })}
 
-          {/* Intégration du composant Dropdown */}
-          <ClientDropdown />
+          {/* Bouton Espace Client Direct */}
+          <a
+            href="https://erp.persys.fr/"
+            // Suppression de target="_blank" et rel="noopener noreferrer"
+            className="relative ml-4 flex items-center gap-2 px-4 py-2 text-sm font-medium text-slate-200 bg-slate-800/50 border border-slate-700/50 rounded-lg hover:bg-slate-700 hover:text-white transition-colors group"
+          >
+            Espace Client
+            
+            {/* Bulle flottante pour le bouton client */}
+            <div className="absolute top-full mt-2 left-1/2 -translate-x-1/2 px-3 py-1.5 bg-slate-800/95 backdrop-blur border border-slate-700/50 text-slate-300 text-[11px] uppercase tracking-wider rounded-lg opacity-0 group-hover:opacity-100 transition-all duration-300 pointer-events-none whitespace-nowrap shadow-xl translate-y-1 group-hover:translate-y-0 z-50">
+              Portail ERP et Support
+            </div>
+          </a>
         </nav>
 
         {/* Bouton Menu Mobile */}
@@ -107,25 +116,31 @@ export default function Navbar() {
                 href={link.href}
                 onClick={() => setIsMobileMenuOpen(false)}
                 className={cn(
-                  "text-sm font-medium px-4 py-3 rounded-lg transition-colors",
-                  isActive ? "bg-persys-blue/10 text-persys-blue" : "text-slate-300 hover:text-white hover:bg-slate-800/50"
+                  "flex flex-col px-4 py-3 rounded-lg transition-colors",
+                  isActive ? "bg-persys-blue/10" : "hover:bg-slate-800/50"
                 )}
               >
-                {link.label}
+                <span className={cn("text-sm font-medium", isActive ? "text-persys-blue" : "text-slate-200")}>
+                  {link.label}
+                </span>
+                {/* Sur mobile, on affiche la description sous le label (le survol ne marche pas bien sur tactile) */}
+                {link.description && (
+                  <span className="text-xs text-slate-500 mt-0.5">
+                    {link.description}
+                  </span>
+                )}
               </Link>
             )
           })}
           <div className="h-px bg-slate-800 w-full my-2"></div>
-          <div className="text-sm font-bold text-slate-500 uppercase tracking-wider mb-2 px-4">Espace Client</div>
-          {CLIENT_SPACE_OPTIONS.map((option) => (
-            <a
-              key={option.label}
-              href={option.href}
-              className="text-sm font-medium text-blue-400 hover:text-blue-300 px-4 py-3"
-            >
-              {option.label}
-            </a>
-          ))}
+          
+          {/* Bouton Espace Client Mobile */}
+          <a
+            href="https://erp.persys.fr/"
+            className="flex items-center justify-center gap-2 text-sm font-medium text-white bg-persys-blue hover:bg-blue-600 px-4 py-3 mx-4 mb-2 rounded-lg transition-colors"
+          >
+            Espace Client
+          </a>
         </div>
       )}
     </header>
