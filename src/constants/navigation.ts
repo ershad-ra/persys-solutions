@@ -26,13 +26,14 @@ export const CLIENT_SPACE_OPTIONS: ClientSpaceOption[] = [
     label: "Devis & Facturation",
     description: "Accédez à votre comptabilité et vos contrats.",
     icon: "FileText",
-    href: "https://erp.persys.fr/invoices",
+    // Use encoded characters and remove the trailing #login if possible
+    href: "https://erp.persys.fr/login?redirect-to=/invoices",
   },
   {
     label: "Portail Client & Ticketing",
     description: "Suivez vos demandes d'intervention via Jira JSM.",
     icon: "LifeBuoy",
-    href: "https://erp.persys.fr/support",
+    href: "https://erp.persys.fr/login?redirect-to=/helpdesk/my-tickets",
   }
 ];
 
