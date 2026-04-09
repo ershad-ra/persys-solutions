@@ -18,7 +18,7 @@ export const NAV_LINKS: NavLink[] = [
   { label: "Persys'Vision", href: "/vision", description: "Stratégie et audit SI" },
   { label: "Persys'Tance", href: "/tance", description: "Support et maintenance" },
   { label: "L'Expert", href: "/expert", description: "Découvrez notre expertise" },
-  { label: "clients", href: "/clients", description: "Ils nous font confiance" },
+  { label: "Nos clients", href: "/clients", description: "Ils nous font confiance" },
   { label: "Contact", href: "/contact", description: "Échangez avec nous" },
 ];
 
